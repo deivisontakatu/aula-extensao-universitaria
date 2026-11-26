@@ -198,7 +198,7 @@ function update(){
  const nome=$('nome').value.trim(), turma=$('turma').value.trim(), periodo=$('periodo').value.trim(), equipe=$('equipe').value, horas=$('horas').value;
  $('outNome').textContent=nome||'NOME DO PARTICIPANTE';
  $('outHoras').textContent=horas+' HORAS';
- $('outTexto').textContent=(nome||'O participante')+' participou do Projeto de Extensão DoaSync, no período '+(periodo||'não informado')+', atuando na equipe '+equipe+'. Sua participação é registrada com carga horária autodeclarada de '+horas+' horas, sujeita à validação do responsável.';
+ $('outTexto').textContent=(nome||'O estudante')+' participou do Projeto de Extensão DoaSync, no período '+(periodo||'não informado')+', atuando na equipe '+equipe+'. Sua participação é registrada com carga horária autodeclarada de '+horas+' horas, sujeita à validação do responsável.';
  $('outAtividades').textContent=$('atividades').value.trim()||'Não informado.';
  $('outAprendizado').textContent=$('aprendizado').value.trim()||'Não informado.';
  $('outContribuicao').textContent=$('contribuicao').value.trim()||'Não informado.';
