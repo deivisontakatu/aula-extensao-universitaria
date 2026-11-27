@@ -5,216 +5,663 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DoaSync | Certificado de Participação</title>
 <style>
-:root{--green:#145b46;--gold:#c5a45b;--ink:#24332e;--muted:#64736d;--paper:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:#eef2ef;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{background:linear-gradient(120deg,#103f33,#1d6b52);color:#fff;padding:26px max(22px,calc((100% - 1120px)/2));}
-header .brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
-header h1{margin:8px 0 5px;font-size:27px}
-header p{margin:0;color:#dcebe4}
-main{max-width:1120px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:minmax(290px,390px) 1fr;gap:24px;align-items:start}
-.panel{background:#fff;border:1px solid #dce5df;border-radius:14px;padding:22px;box-shadow:0 8px 24px #193b2b0c}
-h2{font-size:18px;margin:0 0 16px;color:var(--green)}
-h3{font-size:14px;margin:22px 0 10px;color:var(--green)}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8d0;border-radius:8px;font:14px Arial;background:#fff;color:#24332e}
-textarea{min-height:82px;resize:vertical;line-height:1.45}
-small,.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}
-.primary{background:var(--green);color:#fff}
-.secondary{background:#e9f1ec;color:var(--green);border:1px solid #c9dbd0}
-.whatsapp{background:#16834b;color:white}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.certificate-wrap{background:#dce5df;padding:22px;border-radius:14px}
-.certificate{position:relative;background:var(--paper);min-height:740px;padding:48px 54px;border:8px double var(--gold);outline:1px solid #d8c28c;outline-offset:-16px;box-shadow:0 12px 35px #102d2018;text-align:center;overflow:hidden}
-.certificate:before,.certificate:after{content:"✦";position:absolute;color:#d6bd80;font-size:42px;opacity:.65}
-.certificate:before{top:25px;left:30px}.certificate:after{bottom:25px;right:30px}
-.seal{width:76px;height:76px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;color:var(--green);font-size:28px}
-.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--green);font-weight:bold}
-.cert-title{font-family:Georgia,serif;font-size:34px;letter-spacing:2px;color:#173f32;margin:14px 0 5px}
-.cert-subtitle{font-size:12px;letter-spacing:2px;color:#8b7137;text-transform:uppercase}
-.ornament{width:130px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
-.cert-intro{font-family:Georgia,serif;font-size:17px;color:#52615a;margin:22px 0 8px}
-.student{font-family:Georgia,serif;font-size:29px;color:#173f32;font-weight:bold;border-bottom:1px solid #d6c28d;display:inline-block;min-width:60%;padding:0 12px 8px}
-.cert-body{font-family:Georgia,serif;font-size:15px;line-height:1.65;color:#43534b;text-align:justify;margin:22px 0}
-.hours{font-family:Georgia,serif;font-size:25px;color:#8a6c2d;font-weight:bold;margin:16px 0}
-.cert-section{text-align:left;margin:16px 0}
-.cert-section h4{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#8a6c2d;margin:0 0 5px}
-.cert-section p{font-family:Georgia,serif;font-size:13px;line-height:1.5;color:#43534b;margin:0;white-space:pre-wrap}
-.cert-meta{font-size:11px;color:#66736d;margin-top:15px}
-.signature-row{display:flex;justify-content:center;gap:70px;margin-top:42px}
-.signature{width:220px;border-top:1px solid #68756d;padding-top:8px;font-size:11px;color:#52615a}
-.foot{font-size:9px;color:#87918b;margin-top:24px;letter-spacing:.5px}
-.hidden{display:none!important}
-@media(max-width:850px){main{grid-template-columns:1fr}.certificate{padding:40px 28px;min-height:unset}.student{font-size:23px}.cert-title{font-size:27px}}
-@media print{
- @page{size:A4 landscape;margin:10mm}
- body{background:#fff}
- header,.form-panel,.screen-actions,.hint-area{display:none!important}
- main{display:block;max-width:none;margin:0;padding:0}
- .certificate-wrap{background:#fff;padding:0;border-radius:0}
- .certificate{min-height:180mm;height:180mm;padding:22mm 28mm;border-width:7px;box-shadow:none;break-inside:avoid}
- .cert-title{font-size:30px}
- .cert-body{font-size:13px}
- .cert-section p{font-size:11px}
- .signature-row{margin-top:25px}
+:root {
+  --green: #145b46;
+  --gold: #c5a45b;
+  --ink: #24332e;
+  --muted: #64736d;
+  --paper: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #eef2ef;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  background: linear-gradient(120deg, #103f33, #1d6b52);
+  color: #fff;
+  padding: 26px max(22px, calc((100% - 1120px) / 2));
+}
+header .brand {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .85;
+}
+header h1 { margin: 8px 0 5px; font-size: 27px; }
+header p { margin: 0; color: #dcebe4; }
+
+main {
+  max-width: 1320px;
+  margin: 28px auto;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: minmax(290px, 390px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #dce5df;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 24px #193b2b0c;
+}
+h2 { font-size: 18px; margin: 0 0 16px; color: var(--green); }
+h3 { font-size: 14px; margin: 22px 0 10px; color: var(--green); }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 13px 0 6px;
+}
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  font: 14px Arial;
+  background: #fff;
+  color: var(--ink);
+}
+textarea { min-height: 82px; resize: vertical; line-height: 1.45; }
+small, .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+.primary { background: var(--green); color: #fff; }
+.secondary { background: #e9f1ec; color: var(--green); border: 1px solid #c9dbd0; }
+.whatsapp { background: #16834b; color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.counter { display: block; margin-top: 5px; }
+.counter.ok { color: #176b52; font-weight: 700; }
+.counter.invalid { color: #a33; font-weight: 700; }
+
+.certificate-wrap {
+  width: 100%;
+  min-width: 0;
+  background: #dce5df;
+  padding: 22px;
+  border-radius: 14px;
+  overflow: visible;
+}
+.certificate {
+  --body-size: 15px;
+  --section-size: 13px;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 740px;
+  height: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(22px, 4vw, 54px);
+  border: 8px double var(--gold);
+  outline: 1px solid #d8c28c;
+  outline-offset: -16px;
+  background: var(--paper);
+  box-shadow: 0 12px 35px #102d2018;
+  text-align: center;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+.certificate:before, .certificate:after {
+  content: "✦";
+  position: absolute;
+  color: #d6bd80;
+  font-size: 42px;
+  opacity: .65;
+  pointer-events: none;
+}
+.certificate:before { top: 25px; left: 30px; }
+.certificate:after { bottom: 25px; right: 30px; }
+.cert-topline {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #92753b;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.seal {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  color: var(--green);
+  font-size: 28px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: bold;
+}
+.cert-title {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 34px);
+  letter-spacing: 2px;
+  color: #173f32;
+  margin: 14px 0 5px;
+  line-height: 1.15;
+}
+.cert-subtitle {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8b7137;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.ornament {
+  width: 130px;
+  max-width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 22px auto;
+  flex: 0 0 auto;
+}
+.cert-intro {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: #52615a;
+  margin: 12px 0 8px;
+}
+.student {
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 2.5vw, 29px);
+  line-height: 1.3;
+  color: #173f32;
+  font-weight: bold;
+  border-bottom: 1px solid #d6c28d;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 12px 8px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.cert-body {
+  font-family: Georgia, serif;
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: #43534b;
+  text-align: center;
+  margin: 22px auto 8px;
+  max-width: 94%;
+  overflow-wrap: anywhere;
+}
+.hours {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #8a6c2d;
+  font-weight: bold;
+  margin: 16px 0;
+}
+.cert-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  text-align: left;
+  margin: 18px 0 8px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+.cert-section {
+  min-width: 0;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid #e7ddc4;
+  break-inside: avoid;
+}
+.cert-section h4 {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #8a6c2d;
+  margin: 0 0 5px;
+  line-height: 1.4;
+}
+.cert-section p {
+  font-family: Georgia, serif;
+  font-size: var(--section-size);
+  line-height: 1.4;
+  color: #43534b;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.cert-meta {
+  font-size: 11px;
+  color: #66736d;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+.signature-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px 70px;
+  margin-top: auto;
+  padding-top: 38px;
+}
+.signature {
+  width: min(220px, 100%);
+  border-top: 1px solid #68756d;
+  padding-top: 8px;
+  font-size: 11px;
+  color: #52615a;
+}
+.foot { font-size: 9px; color: #87918b; margin-top: 24px; letter-spacing: .5px; }
+
+/* Densidade calculada automaticamente pelo JavaScript */
+.certificate[data-density="medium"] {
+  --body-size: 13px;
+  --section-size: 11.5px;
+}
+.certificate[data-density="high"] {
+  --body-size: 12px;
+  --section-size: 10.5px;
+}
+.certificate[data-density="very-high"] {
+  --body-size: 11px;
+  --section-size: 9.5px;
+}
+.certificate[data-density="high"] .cert-content-grid,
+.certificate[data-density="very-high"] .cert-content-grid {
+  gap: 9px 18px;
+  margin-top: 10px;
+}
+.certificate[data-density="high"] .cert-body,
+.certificate[data-density="very-high"] .cert-body {
+  line-height: 1.3;
+  margin-top: 10px;
+}
+.certificate[data-density="very-high"] .cert-title { margin: 7px 0 3px; }
+.certificate[data-density="very-high"] .ornament { margin: 10px auto; }
+.certificate[data-density="very-high"] .seal {
+  width: 58px;
+  height: 58px;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.hidden { display: none !important; }
+
+@media (max-width: 1000px) {
+  main { grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 16px; }
+  .certificate-wrap { padding: 14px; }
+  .cert-content-grid { gap: 12px 18px; }
+}
+@media (max-width: 850px) {
+  main { grid-template-columns: 1fr; }
+  .certificate { min-height: 0; padding: 38px 28px; }
+  .cert-content-grid { grid-template-columns: 1fr; }
+  .student { font-size: 23px; }
+  .cert-title { font-size: 27px; }
+}
+@media (max-width: 480px) {
+  header { padding: 22px 18px; }
+  header h1 { font-size: 22px; }
+  main { margin: 16px auto; padding: 0 10px; }
+  .panel { padding: 16px; }
+  .grid2 { grid-template-columns: 1fr; gap: 0; }
+  .certificate-wrap { padding: 8px; }
+  .certificate { padding: 34px 18px; border-width: 5px; outline-offset: -11px; }
+  .certificate:before { top: 15px; left: 15px; }
+  .certificate:after { bottom: 15px; right: 15px; }
+  .cert-topline { font-size: 8px; letter-spacing: 2px; }
+  .cert-subtitle { font-size: 10px; letter-spacing: 1px; }
+  .cert-intro { font-size: 15px; }
+  .hours { font-size: 22px; }
 }
 
-/* Ajustes de legibilidade e impressão */
-.counter{display:block;margin-top:5px}
-.counter.ok{color:#176b52;font-weight:700}
-.counter.invalid{color:#a33;font-weight:700}
-.cert-topline{font-size:9px;letter-spacing:3px;color:#92753b;font-weight:bold;margin-bottom:8px}
-.cert-content-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;text-align:left;margin:18px 0 8px}
-.cert-section{margin:0;padding-top:8px;border-top:1px solid #e7ddc4;break-inside:avoid}
-.cert-section p{overflow-wrap:anywhere}
-.certificate{background:#fff}
-@media print{
- @page{size:A4 landscape;margin:8mm}
- html,body{width:100%;height:100%;background:#fff!important}
- body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- header,.form-panel,.screen-actions,.hint-area{display:none!important}
- main{display:block;width:100%;max-width:none;margin:0;padding:0}
- main>section{display:block}
- .certificate-wrap{display:block;background:#fff;padding:0;margin:0;border:0}
- .certificate{width:100%;height:190mm;min-height:0;margin:0;padding:10mm 17mm 8mm;border:6px double #c5a45b;outline:1px solid #d8c28c;outline-offset:-12px;box-shadow:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
- .cert-topline{font-size:12pt;margin-bottom:2mm}
- .seal{width:16mm;height:16mm;font-size:20pt;margin:0 auto 2mm}
- .cert-title{font-size:27pt;line-height:1.05;margin:2mm 0}
- .cert-subtitle{font-size:12pt}
- .ornament{margin:3mm auto;width:30mm}
- .cert-intro{font-size:12pt;margin:2mm 0}
- .student{font-size:23pt;padding-bottom:1mm}
- .cert-body{font-size:12pt;line-height:1.3;text-align:center;margin:3mm auto 2mm;max-width:90%}
- .hours{font-size:19pt;margin:2mm 0 3mm}
- .cert-content-grid{gap:3mm 8mm;margin:2mm 0}
- .cert-section{padding-top:2mm}
- .cert-section h4{font-size:12pt;margin-bottom:1mm}
- .cert-section p{font-size:12pt;line-height:1.2}
- .cert-meta{font-size:12pt;margin-top:2mm}
- .signature-row{margin-top:auto;margin-bottom:2mm}
- .signature{font-size:12pt;padding-top:1mm}
+/* Impressão: não fixa altura nem esconde conteúdo.
+   Se necessário, o navegador continua em outra página. */
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  html, body {
+    width: 100%;
+    height: auto;
+    background: #fff !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  header, .form-panel, .screen-actions, .hint-area {
+    display: none !important;
+  }
+  main {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  main > section { display: block; }
+  .certificate-wrap {
+    display: block;
+    width: 100%;
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .certificate {
+    width: 100%;
+    height: auto;
+    min-height: 175mm;
+    margin: 0;
+    padding: 9mm 14mm;
+    border: 6px double #c5a45b;
+    outline: 1px solid #d8c28c;
+    outline-offset: -12px;
+    box-shadow: none;
+    overflow: visible;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .cert-topline { font-size: 9pt; margin-bottom: 2mm; }
+  .seal { width: 14mm; height: 14mm; font-size: 17pt; margin-bottom: 2mm; }
+  .cert-title { font-size: 25pt; margin: 2mm 0; }
+  .cert-subtitle { font-size: 10pt; }
+  .ornament { margin: 3mm auto; }
+  .cert-intro { font-size: 11pt; margin: 2mm 0; }
+  .student { font-size: 20pt; padding-bottom: 1mm; }
+  .cert-body {
+    font-size: 10pt;
+    line-height: 1.25;
+    margin: 3mm auto 2mm;
+  }
+  .hours { font-size: 17pt; margin: 2mm 0 3mm; }
+  .cert-content-grid { gap: 3mm 7mm; margin: 2mm 0; }
+  .cert-section { padding-top: 2mm; }
+  .cert-section h4 { font-size: 8pt; margin-bottom: 1mm; }
+  .cert-section p { font-size: 9pt; line-height: 1.2; }
+  .cert-meta { font-size: 8pt; margin-top: 2mm; }
+  .signature-row { margin-top: 10mm; padding-top: 0; }
+  .signature { font-size: 9pt; }
+  .certificate[data-density="high"] .cert-section p { font-size: 8.5pt; }
+  .certificate[data-density="very-high"] .cert-section p { font-size: 8pt; }
 }
-@media screen and (max-width:850px){
- .cert-content-grid{grid-template-columns:1fr}
-}
-
 </style>
 </head>
 <body>
 <header>
- <div class="brand">Projeto de Extensão • 2026/2</div>
- <h1>DoaSync — Registro de Participação</h1>
- <p>Autoavaliação individual e geração de documento para conferência e assinatura.</p>
+  <div class="brand">Projeto de Extensão • 2026/2</div>
+  <h1>DoaSync — Registro de Participação</h1>
+  <p>Autoavaliação individual e geração de documento para conferência e assinatura.</p>
 </header>
+
 <main>
 <section class="panel form-panel">
- <h2>Dados do participante</h2>
- <label for="nome">Nome completo *</label><input id="nome" placeholder="Nome como deverá constar no documento">
- <div class="grid2">
-  <div><label for="turma">Curso / Turma</label><input id="turma" placeholder="Ex.: CSTADS126N2"></div>
-  <div><label for="periodo">Período</label><input id="periodo" value="2026/2"></div>
- </div>
- <label for="equipe">Equipe de atuação</label>
- <select id="equipe">
-  <option>Produto, Usuários e Entidades</option><option selected>Campanhas</option><option>Doações</option><option>Gestão e Dashboard</option><option>Plataforma e Qualidade</option><option>Atuação transversal</option>
- </select>
- <label for="horas">Carga horária autodeclarada *</label>
- <select id="horas"><option>10</option><option>20</option><option>30</option><option selected>40</option><option>50</option><option>60</option></select>
- <div class="hint">A carga horária será considerada autodeclarada até conferência e validação pelo responsável.</div>
- <h3>Atividades e aprendizagem</h3>
- <label for="atividades">O que você realizou no projeto? *</label>
- <textarea id="atividades" minlength="100" required placeholder="Descreva atividades que você realmente executou, sua contribuição e as entregas."></textarea><small class="counter" id="countAtividades">0/100 caracteres mínimos</small>
- <label for="aprendizado">O que você aprendeu?</label>
- <textarea id="aprendizado" minlength="100" required placeholder="Conhecimentos técnicos e profissionais desenvolvidos, com exemplos."></textarea><small class="counter" id="countAprendizado">0/100 caracteres mínimos</small>
- <label for="contribuicao">Como contribuiu para o projeto e para a comunidade?</label>
- <textarea id="contribuicao" minlength="100" required placeholder="Relacione sua atividade às necessidades das entidades e usuários."></textarea><small class="counter" id="countContribuicao">0/100 caracteres mínimos</small>
- <label for="competencias">Competências desenvolvidas</label>
- <input id="competencias" placeholder="Ex.: Desenvolvimento Web, GitHub, colaboração">
- <label for="evidencias">Evidências (links de PRs, commits, documentos etc.)</label>
- <textarea id="evidencias" placeholder="Cole links ou referências que permitam verificar sua participação."></textarea>
- <p class="hint">Não informe senhas, tokens ou dados pessoais de terceiros. Não declare atividades que não realizou.</p>
- <div class="actions screen-actions">
-  <button class="primary" id="gerar">Atualizar certificado</button>
-  <button class="secondary" id="imprimir">Imprimir / Salvar em PDF</button>
- </div>
-</section>
-<section>
- <div class="certificate-wrap">
-  <article class="certificate" id="certificado">
-   <div class="cert-topline">PROJETO DE EXTENSÃO • DOASYNC</div>
-   <div class="seal">✦</div>
-   <div class="cert-title">CERTIFICADO</div>
-   <div class="cert-subtitle">REGISTRO DE PARTICIPAÇÃO E APRENDIZAGEM</div>
-   <div class="ornament"></div>
-   <div class="cert-intro">Certificamos, para fins de registro, que</div>
-   <div class="student" id="outNome">NOME DO PARTICIPANTE</div>
-   <p class="cert-body" id="outTexto">participou do Projeto de Extensão DoaSync, contribuindo para o desenvolvimento de uma solução tecnológica voltada à aproximação entre doadores e entidades assistenciais.</p>
-   <div class="hours" id="outHoras">40 HORAS</div>
-   <div class="cert-content-grid">
-    <div class="cert-section"><h4>Atividades desenvolvidas</h4><p id="outAtividades">As atividades realizadas serão apresentadas aqui.</p></div>
-    <div class="cert-section"><h4>Conhecimentos e aprendizagens</h4><p id="outAprendizado">As aprendizagens relatadas serão apresentadas aqui.</p></div>
-    <div class="cert-section"><h4>Contribuição para a comunidade</h4><p id="outContribuicao">A contribuição relatada será apresentada aqui.</p></div>
-    <div class="cert-section"><h4>Competências desenvolvidas</h4><p id="outCompetencias">—</p></div>
-   </div>
-   <div class="cert-meta" id="outMeta">Equipe: Campanhas • Turma: — • Período: 2026/2</div>
-   <div class="signature-row">
-    <div class="signature">Responsável pelo projeto<br>Assinatura e validação</div>
-   </div>
-  </article>
- </div>
- <div class="panel hint-area" style="margin-top:16px">
-  <h2>Próxima etapa: enviar para assinatura</h2>
-  <p class="hint">Depois de imprimir ou salvar o certificado em PDF, use o botão abaixo para abrir uma conversa no WhatsApp informado. O WhatsApp não permite anexar automaticamente um arquivo por um link comum; anexe manualmente o PDF salvo na conversa antes de enviar.</p>
-  <div class="actions">
-   <button class="whatsapp" id="whatsapp">Enviar para assinatura via WhatsApp</button>
+  <h2>Dados do participante</h2>
+
+  <label for="nome">Nome completo *</label>
+  <input id="nome" placeholder="Nome como deverá constar no documento">
+
+  <div class="grid2">
+    <div>
+      <label for="turma">Curso / Turma</label>
+      <input id="turma" placeholder="Ex.: CSTADS126N2">
+    </div>
+    <div>
+      <label for="periodo">Período</label>
+      <input id="periodo" value="2026/2">
+    </div>
   </div>
-  <p class="hint">Destino: +55 15 98820-1445. O botão abre o WhatsApp com uma mensagem pronta; você revisa e envia.</p>
- </div>
+
+  <label for="equipe">Equipe de atuação</label>
+  <select id="equipe">
+    <option>Produto, Usuários e Entidades</option>
+    <option selected>Campanhas</option>
+    <option>Doações</option>
+    <option>Gestão e Dashboard</option>
+    <option>Plataforma e Qualidade</option>
+    <option>Atuação transversal</option>
+  </select>
+
+  <label for="horas">Carga horária autodeclarada *</label>
+  <select id="horas">
+    <option>10</option>
+    <option>20</option>
+    <option>30</option>
+    <option selected>40</option>
+    <option>50</option>
+    <option>60</option>
+  </select>
+  <div class="hint">A carga horária será considerada autodeclarada até conferência e validação pelo responsável.</div>
+
+  <h3>Atividades e aprendizagem</h3>
+
+  <label for="atividades">O que você realizou no projeto? *</label>
+  <textarea id="atividades" minlength="100" required placeholder="Descreva atividades que você realmente executou, sua contribuição e as entregas."></textarea>
+  <small class="counter" id="countAtividades">0/100 caracteres mínimos</small>
+
+  <label for="aprendizado">O que você aprendeu?</label>
+  <textarea id="aprendizado" minlength="100" required placeholder="Conhecimentos técnicos e profissionais desenvolvidos, com exemplos."></textarea>
+  <small class="counter" id="countAprendizado">0/100 caracteres mínimos</small>
+
+  <label for="contribuicao">Como contribuiu para o projeto e para a comunidade?</label>
+  <textarea id="contribuicao" minlength="100" required placeholder="Relacione sua atividade às necessidades das entidades e usuários."></textarea>
+  <small class="counter" id="countContribuicao">0/100 caracteres mínimos</small>
+
+  <label for="competencias">Competências desenvolvidas</label>
+  <input id="competencias" placeholder="Ex.: Desenvolvimento Web, GitHub, colaboração">
+
+  <label for="evidencias">Evidências (links de PRs, commits, documentos etc.)</label>
+  <textarea id="evidencias" placeholder="Cole links ou referências que permitam verificar sua participação."></textarea>
+
+  <p class="hint">Não informe senhas, tokens ou dados pessoais de terceiros. Não declare atividades que não realizou.</p>
+
+  <div class="actions screen-actions">
+    <button class="primary" id="gerar" type="button">Atualizar certificado</button>
+    <button class="secondary" id="imprimir" type="button">Imprimir / Salvar em PDF</button>
+  </div>
+</section>
+
+<section>
+  <div class="certificate-wrap">
+    <article class="certificate" id="certificado" data-density="normal">
+      <div class="cert-topline">PROJETO DE EXTENSÃO • DOASYNC</div>
+      <div class="seal">✦</div>
+      <div class="cert-title">CERTIFICADO</div>
+      <div class="cert-subtitle">REGISTRO DE PARTICIPAÇÃO E APRENDIZAGEM</div>
+      <div class="ornament"></div>
+
+      <div class="cert-intro">Certificamos, para fins de registro, que</div>
+      <div class="student" id="outNome">NOME DO PARTICIPANTE</div>
+
+      <p class="cert-body" id="outTexto">participou do Projeto de Extensão DoaSync, contribuindo para o desenvolvimento de uma solução tecnológica voltada à aproximação entre doadores e entidades assistenciais.</p>
+
+      <div class="hours" id="outHoras">40 HORAS</div>
+
+      <div class="cert-content-grid">
+        <div class="cert-section">
+          <h4>Atividades desenvolvidas</h4>
+          <p id="outAtividades">As atividades realizadas serão apresentadas aqui.</p>
+        </div>
+        <div class="cert-section">
+          <h4>Conhecimentos e aprendizagens</h4>
+          <p id="outAprendizado">As aprendizagens relatadas serão apresentadas aqui.</p>
+        </div>
+        <div class="cert-section">
+          <h4>Contribuição para a comunidade</h4>
+          <p id="outContribuicao">A contribuição relatada será apresentada aqui.</p>
+        </div>
+        <div class="cert-section">
+          <h4>Competências desenvolvidas</h4>
+          <p id="outCompetencias">—</p>
+        </div>
+      </div>
+
+      <div class="cert-meta" id="outMeta">Equipe: Campanhas • Turma: — • Período: 2026/2</div>
+
+      <div class="signature-row">
+        <div class="signature">Responsável pelo projeto<br>Assinatura e validação</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="panel hint-area" style="margin-top:16px">
+    <h2>Próxima etapa: enviar para assinatura</h2>
+    <p class="hint">Depois de imprimir ou salvar o certificado em PDF, use o botão abaixo para abrir uma conversa no WhatsApp informado. O WhatsApp não permite anexar automaticamente um arquivo por um link comum; anexe manualmente o PDF salvo na conversa antes de enviar.</p>
+    <div class="actions">
+      <button class="whatsapp" id="whatsapp" type="button">Enviar para assinatura via WhatsApp</button>
+    </div>
+    <p class="hint">Destino: +55 15 98820-1445. O botão abre o WhatsApp com uma mensagem pronta; você revisa e envia.</p>
+  </div>
 </section>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);
-function updateCounters(){
- [['atividades','countAtividades'],['aprendizado','countAprendizado'],['contribuicao','countContribuicao']].forEach(([field,counter])=>{
-  const n=$(field).value.trim().length, el=$(counter);
-  el.textContent=n+'/100 caracteres mínimos';
-  el.className='counter '+(n>=100?'ok':'invalid');
- });
+const $ = id => document.getElementById(id);
+
+function updateCounters() {
+  [
+    ['atividades', 'countAtividades'],
+    ['aprendizado', 'countAprendizado'],
+    ['contribuicao', 'countContribuicao']
+  ].forEach(([field, counter]) => {
+    const n = $(field).value.trim().length;
+    const el = $(counter);
+    el.textContent = n + '/100 caracteres mínimos';
+    el.className = 'counter ' + (n >= 100 ? 'ok' : 'invalid');
+  });
 }
-function validateLongAnswers(){
- const fields=[['atividades','Descreva o que você realizou no projeto'],['aprendizado','Descreva o que você aprendeu'],['contribuicao','Descreva como contribuiu para o projeto e para a comunidade']];
- for(const [id,label] of fields){
-  if($(id).value.trim().length<100){
-   alert(label+' com pelo menos 100 caracteres. Atualmente: '+$(id).value.trim().length+'.');
-   $(id).focus();return false;
+
+function validateLongAnswers() {
+  const fields = [
+    ['atividades', 'Descreva o que você realizou no projeto'],
+    ['aprendizado', 'Descreva o que você aprendeu'],
+    ['contribuicao', 'Descreva como contribuiu para o projeto e para a comunidade']
+  ];
+
+  for (const [id, label] of fields) {
+    const length = $(id).value.trim().length;
+    if (length < 100) {
+      alert(label + ' com pelo menos 100 caracteres. Atualmente: ' + length + '.');
+      $(id).focus();
+      return false;
+    }
   }
- }
- return true;
+  return true;
 }
-function update(){
- updateCounters();
- const nome=$('nome').value.trim(), turma=$('turma').value.trim(), periodo=$('periodo').value.trim(), equipe=$('equipe').value, horas=$('horas').value;
- $('outNome').textContent=nome||'NOME DO PARTICIPANTE';
- $('outHoras').textContent=horas+' HORAS';
- $('outTexto').textContent=(nome||'O estudante')+' participou do Projeto de Extensão DoaSync, no período '+(periodo||'não informado')+', atuando na equipe '+equipe+'. Sua participação é registrada com carga horária autodeclarada de '+horas+' horas, sujeita à validação do responsável.';
- $('outAtividades').textContent=$('atividades').value.trim()||'Não informado.';
- $('outAprendizado').textContent=$('aprendizado').value.trim()||'Não informado.';
- $('outContribuicao').textContent=$('contribuicao').value.trim()||'Não informado.';
- $('outCompetencias').textContent=$('competencias').value.trim()||'Não informado.';
- $('outMeta').textContent='Equipe: '+equipe+' • Turma: '+(turma||'Não informada')+' • Período: '+(periodo||'Não informado');
+
+/* Soma os textos efetivamente exibidos e ajusta a densidade.
+   O certificado cresce verticalmente quando o conteúdo é longo. */
+function adjustCertificateDensity() {
+  const certificate = $('certificado');
+  const fields = [
+    'outAtividades',
+    'outAprendizado',
+    'outContribuicao',
+    'outCompetencias'
+  ];
+
+  const totalCharacters = fields.reduce((total, id) => {
+    return total + $(id).textContent.length;
+  }, 0);
+
+  certificate.dataset.density =
+    totalCharacters > 1800 ? 'very-high' :
+    totalCharacters > 1200 ? 'high' :
+    totalCharacters > 650 ? 'medium' : 'normal';
 }
-$('gerar').addEventListener('click',()=>{update();window.scrollTo({top:0,behavior:'smooth'});});
-$('imprimir').addEventListener('click',()=>{update();if(!$('nome').value.trim()){alert('Informe o nome completo antes de imprimir.');$('nome').focus();return;}if(!validateLongAnswers())return;window.print();});
-$('whatsapp').addEventListener('click',()=>{
- update();
- const nome=$('nome').value.trim();
- if(!nome){alert('Preencha o nome do participante antes de enviar.');$('nome').focus();return;}
- const msg='Olá! Estou encaminhando meu registro de participação no Projeto de Extensão DoaSync para conferência e assinatura.\\n\\nParticipante: '+nome+'\\nTurma: '+$('turma').value+'\\nCarga horária autodeclarada: '+$('horas').value+' horas.\\n\\nVou anexar o PDF do documento nesta conversa. Poderia, por gentileza, conferir e assinar?';
- window.open('https://wa.me/5515988201445?text='+encodeURIComponent(msg),'_blank','noopener');
+
+function update() {
+  updateCounters();
+
+  const nome = $('nome').value.trim();
+  const turma = $('turma').value.trim();
+  const periodo = $('periodo').value.trim();
+  const equipe = $('equipe').value;
+  const horas = $('horas').value;
+
+  $('outNome').textContent = nome || 'NOME DO PARTICIPANTE';
+  $('outHoras').textContent = horas + ' HORAS';
+  $('outTexto').textContent =
+    (nome || 'O estudante') +
+    ' participou do Projeto de Extensão DoaSync, no período ' +
+    (periodo || 'não informado') +
+    ', atuando na equipe ' + equipe +
+    '. Sua participação é registrada com carga horária autodeclarada de ' +
+    horas + ' horas, sujeita à validação do responsável.';
+
+  $('outAtividades').textContent = $('atividades').value.trim() || 'Não informado.';
+  $('outAprendizado').textContent = $('aprendizado').value.trim() || 'Não informado.';
+  $('outContribuicao').textContent = $('contribuicao').value.trim() || 'Não informado.';
+  $('outCompetencias').textContent = $('competencias').value.trim() || 'Não informado.';
+  $('outMeta').textContent =
+    'Equipe: ' + equipe +
+    ' • Turma: ' + (turma || 'Não informada') +
+    ' • Período: ' + (periodo || 'Não informado');
+
+  adjustCertificateDensity();
+}
+
+$('gerar').addEventListener('click', () => {
+  update();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',update));
+
+$('imprimir').addEventListener('click', () => {
+  update();
+
+  if (!$('nome').value.trim()) {
+    alert('Informe o nome completo antes de imprimir.');
+    $('nome').focus();
+    return;
+  }
+
+  if (!validateLongAnswers()) return;
+  window.print();
+});
+
+$('whatsapp').addEventListener('click', () => {
+  update();
+
+  const nome = $('nome').value.trim();
+  if (!nome) {
+    alert('Preencha o nome do participante antes de enviar.');
+    $('nome').focus();
+    return;
+  }
+
+  const msg =
+    'Olá! Estou encaminhando meu registro de participação no Projeto de Extensão DoaSync para conferência e assinatura.\n\n' +
+    'Participante: ' + nome + '\n' +
+    'Turma: ' + $('turma').value + '\n' +
+    'Carga horária autodeclarada: ' + $('horas').value + ' horas.\n\n' +
+    'Vou anexar o PDF do documento nesta conversa. Poderia, por gentileza, conferir e assinar?';
+
+  window.open(
+    'https://wa.me/5515988201445?text=' + encodeURIComponent(msg),
+    '_blank',
+    'noopener'
+  );
+});
+
+document.querySelectorAll('input, select, textarea').forEach(el => {
+  el.addEventListener('input', update);
+  el.addEventListener('change', update);
+});
+
 update();
 </script>
 </body>
